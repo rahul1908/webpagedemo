@@ -7,7 +7,7 @@ import { ArrowRight, Calendar, Phone } from 'lucide-react'
 
 export function CtaBand() {
   return (
-    <section className="py-20 sm:py-32 bg-gradient-to-r from-blue-600 to-slate-800 text-white">
+    <section className="py-20 sm:py-32 bg-[#0A2540] text-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -30,7 +30,7 @@ export function CtaBand() {
               asChild 
               size="lg" 
               variant="secondary"
-              className="text-base px-8 py-3 h-12 bg-white text-blue-600 hover:bg-white/90"
+              className="text-base px-8 py-3 h-12 bg-white text-[#0A2540] hover:bg-white/90 transition-all duration-200"
             >
               <Link href="/contact" className="flex items-center gap-2">
                 <Calendar className="h-5 w-5" />
@@ -43,7 +43,7 @@ export function CtaBand() {
               asChild 
               size="lg" 
               variant="outline"
-              className="text-base px-8 py-3 h-12 border-white/30 text-white hover:bg-white hover:text-blue-600"
+              className="text-base px-8 py-3 h-12 border-[#00B894] text-[#00B894] hover:bg-[#00B894] hover:text-white transition-all duration-200"
             >
               <Link href="tel:+1234567890" className="flex items-center gap-2">
                 <Phone className="h-5 w-5" />
@@ -52,17 +52,17 @@ export function CtaBand() {
             </Button>
           </div>
 
-          <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-8 text-sm text-primary-foreground/80">
+          <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-8 text-sm text-white/80">
             <div className="flex items-center gap-2">
-              <div className="h-2 w-2 rounded-full bg-white/60" />
+              <div className="h-2 w-2 rounded-full bg-[#00B894]" />
               <span>Free consultation</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="h-2 w-2 rounded-full bg-white/60" />
+              <div className="h-2 w-2 rounded-full bg-[#00B894]" />
               <span>No commitment required</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="h-2 w-2 rounded-full bg-white/60" />
+              <div className="h-2 w-2 rounded-full bg-[#00B894]" />
               <span>Custom solution design</span>
             </div>
           </div>

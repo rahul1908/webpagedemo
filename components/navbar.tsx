@@ -1,159 +1,105 @@
 "use client"
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
-import { Menu, X, Sun, Moon, Monitor } from 'lucide-react'
-import { useTheme } from 'next-themes'
 import { motion, AnimatePresence } from 'framer-motion'
+import { Menu, X } from 'lucide-react'
+
+const navigation = [
+  { name: 'Home', href: '#home' },
+  { name: 'Solutions', href: '#solutions' },
+  { name: 'About', href: '#knowledge' },
+  { name: 'Contact', href: '/contact' },
+  { name: 'Pricing', href: '/pricing' },
+]
 
 export function Navbar() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const { theme, setTheme } = useTheme()
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
-  const navItems = [
-    { href: '#home', label: 'Home' },
-    { href: '#solutions', label: 'Solutions' },
-    { href: '#knowledge', label: 'Knowledge' },
-    { href: '#contact', label: 'Contact' },
-  ]
-
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen)
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 10)
+    }
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   return (
-    <motion.nav
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60"
-    >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      scrolled ? 'bg-white/95 backdrop-blur-md shadow-lg' : 'bg-white'
+    }`}>
+      <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-24 lg:h-28">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-3">
-            <div className="flex items-center space-x-2">
-              <img 
-                src="/PCG_MindRift_Co_Logo-06.jpg" 
-                alt="PCG POREE CONSULTING GROUP & MindRift" 
-                className="h-10 w-auto object-contain"
-              />
-              <div className="hidden sm:block">
-                <div className="text-sm font-bold text-foreground">PCG & MindRift</div>
-                <div className="text-xs text-muted-foreground">POREE CONSULTING GROUP</div>
-              </div>
+          <Link href="/" className="flex items-center space-x-4">
+            <img 
+              src="/PCG_MindRift_Co_Logo-06.jpg" 
+              alt="PCG POREE CONSULTING GROUP & MindRift" 
+              className="h-20 w-auto object-contain"
+            />
+            <div className="hidden sm:block">
+              <div className="text-xl font-bold text-[#0A2540]">PCG & MindRift</div>
+              <div className="text-base text-[#666666]">POREE CONSULTING GROUP</div>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex md:items-center md:space-x-8">
-            {navItems.map((item) => (
+          <div className="hidden lg:flex items-center space-x-8">
+            {navigation.map((item) => (
               <Link
-                key={item.href}
+                key={item.name}
                 href={item.href}
-                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                className="text-[#333333] hover:text-[#00B894] transition-colors duration-200 relative group"
               >
-                {item.label}
+                {item.name}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#00B894] transition-all duration-200 group-hover:w-full"></span>
               </Link>
             ))}
           </div>
 
-          {/* Desktop Actions */}
-          <div className="hidden md:flex md:items-center md:space-x-4">
-            {/* Theme Toggle */}
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-              aria-label="Toggle theme"
-              className="h-9 w-9"
-            >
-              <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-              <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-              <span className="sr-only">Toggle theme</span>
-            </Button>
-
-            {/* Book Demo Button */}
-            <Button asChild>
-              <Link href="/contact">Book a Demo</Link>
-            </Button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="md:hidden">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleMenu}
-              aria-label="Toggle menu"
-              className="h-9 w-9"
-            >
-              {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </Button>
-          </div>
+          {/* Mobile menu button */}
+          <button
+            type="button"
+            className="lg:hidden p-2 text-[#333333] hover:text-[#00B894] transition-colors"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          >
+            <span className="sr-only">Open main menu</span>
+            {mobileMenuOpen ? (
+              <X className="h-6 w-6" aria-hidden="true" />
+            ) : (
+              <Menu className="h-6 w-6" aria-hidden="true" />
+            )}
+          </button>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile Navigation */}
         <AnimatePresence>
-          {isMenuOpen && (
+          {mobileMenuOpen && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.2 }}
-              className="md:hidden border-t"
+              transition={{ duration: 0.3 }}
+              className="lg:hidden border-t border-gray-200"
             >
-              <div className="px-2 pt-2 pb-3 space-y-1">
-                {navItems.map((item) => (
+              <div className="py-4 space-y-4">
+                {navigation.map((item) => (
                   <Link
-                    key={item.href}
+                    key={item.name}
                     href={item.href}
-                    className="block px-3 py-2 text-base font-medium text-muted-foreground hover:text-foreground hover:bg-accent rounded-md transition-colors"
-                    onClick={() => setIsMenuOpen(false)}
+                    className="block text-[#333333] hover:text-[#00B894] transition-colors duration-200 py-2"
+                    onClick={() => setMobileMenuOpen(false)}
                   >
-                    {item.label}
+                    {item.name}
                   </Link>
                 ))}
-                <div className="pt-4 pb-3 border-t">
-                  <div className="flex items-center justify-between px-3">
-                    <span className="text-sm text-muted-foreground">Theme</span>
-                    <div className="flex space-x-1">
-                      <Button
-                        variant={theme === 'light' ? 'default' : 'ghost'}
-                        size="sm"
-                        onClick={() => setTheme('light')}
-                        className="h-8 w-8 p-0"
-                      >
-                        <Sun className="h-4 w-4" />
-                      </Button>
-                      <Button
-                        variant={theme === 'dark' ? 'default' : 'ghost'}
-                        size="sm"
-                        onClick={() => setTheme('dark')}
-                        className="h-8 w-8 p-0"
-                      >
-                        <Moon className="h-4 w-4" />
-                      </Button>
-                      <Button
-                        variant={theme === 'system' ? 'default' : 'ghost'}
-                        size="sm"
-                        onClick={() => setTheme('system')}
-                        className="h-8 w-8 p-0"
-                      >
-                        <Monitor className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </div>
-                  <div className="pt-3">
-                    <Button asChild className="w-full">
-                      <Link href="/contact">Book a Demo</Link>
-                    </Button>
-                  </div>
-                </div>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
-    </motion.nav>
+      </nav>
+    </header>
   )
 }

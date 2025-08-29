@@ -16,20 +16,20 @@ interface SolutionCardProps {
 export function SolutionCard({ icon: Icon, title, description, features, cta }: SolutionCardProps) {
   return (
     <motion.div
-      whileHover={{ y: -8 }}
+      whileHover={{ y: -4 }}
       transition={{ duration: 0.3 }}
       className="h-full"
     >
-      <Card className="h-full border-0 shadow-lg hover:shadow-xl transition-all duration-300 bg-card/50 backdrop-blur-sm">
+      <Card className="h-full border border-white/20 shadow-lg hover:shadow-xl transition-all duration-300 bg-white/10 backdrop-blur-sm rounded-xl">
         <CardHeader className="text-center pb-4">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600/20 to-slate-800/20">
-            <Icon className="h-8 w-8 text-blue-600" />
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-[#00B894]/20 border border-[#00B894]/40">
+            <Icon className="h-7 w-7 text-[#00B894]" />
           </div>
-          <CardTitle className="text-xl font-semibold">{title}</CardTitle>
+          <CardTitle className="text-xl font-semibold text-white">{title}</CardTitle>
         </CardHeader>
         
         <CardContent className="flex-1">
-          <CardDescription className="text-base text-muted-foreground leading-relaxed mb-6">
+          <CardDescription className="text-base text-white/80 leading-relaxed mb-6">
             {description}
           </CardDescription>
           
@@ -41,9 +41,9 @@ export function SolutionCard({ icon: Icon, title, description, features, cta }: 
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.3, delay: index * 0.1 }}
-                className="flex items-center gap-2 text-sm text-muted-foreground"
+                className="flex items-center gap-2 text-sm text-white/70"
               >
-                <div className="h-1.5 w-1.5 rounded-full bg-blue-600" />
+                <div className="h-1.5 w-1.5 rounded-full bg-[#00B894]" />
                 {feature}
               </motion.li>
             ))}
@@ -53,7 +53,7 @@ export function SolutionCard({ icon: Icon, title, description, features, cta }: 
         <CardFooter className="pt-4">
           <Button 
             variant="outline" 
-            className="w-full group hover:bg-blue-600 hover:text-white border-blue-600 hover:border-blue-700 transition-all duration-300"
+            className="w-full group hover:bg-[#00B894] hover:text-white border-[#00B894] hover:border-[#00B894] transition-all duration-200"
             asChild
           >
             <a href="https://mindrift-portal.vercel.app/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2">

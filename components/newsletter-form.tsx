@@ -54,7 +54,7 @@ export function NewsletterForm() {
 
   if (isSubmitted) {
     return (
-      <section className="py-20 sm:py-32 bg-muted/30">
+      <section className="py-20 sm:py-32 bg-[#0A2540] text-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -62,20 +62,20 @@ export function NewsletterForm() {
             transition={{ duration: 0.5 }}
             className="text-center max-w-2xl mx-auto"
           >
-            <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/20">
-              <CheckCircle className="h-10 w-10 text-green-600 dark:text-green-400" />
+            <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-[#00B894]/20 border border-[#00B894]/40">
+              <CheckCircle className="h-10 w-10 text-[#00B894]" />
             </div>
-            <h2 className="text-3xl font-bold tracking-tight text-foreground mb-4">
+            <h2 className="text-3xl font-bold tracking-tight text-white mb-4">
               Welcome to Our Community!
             </h2>
-            <p className="text-lg text-muted-foreground mb-8">
+            <p className="text-lg text-white/80 mb-8">
               Thank you for subscribing! You'll receive our latest insights, product updates, 
               and industry news directly in your inbox.
             </p>
             <Button 
               onClick={() => setIsSubmitted(false)}
               variant="outline"
-              className="px-8 py-3 h-12"
+              className="px-8 py-3 h-12 border-[#00B894] text-[#00B894] hover:bg-[#00B894] hover:text-white transition-all duration-200"
             >
               Subscribe Another Email
             </Button>
@@ -86,7 +86,7 @@ export function NewsletterForm() {
   }
 
   return (
-    <section className="py-20 sm:py-32 bg-muted/30">
+    <section className="py-20 sm:py-32 bg-[#0A2540] text-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -95,15 +95,15 @@ export function NewsletterForm() {
           transition={{ duration: 0.6 }}
           className="text-center max-w-2xl mx-auto"
         >
-          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-blue-600/20 to-slate-800/20">
-            <Mail className="h-10 w-10 text-blue-600" />
+          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-[#00B894]/20 border border-[#00B894]/40">
+            <Mail className="h-10 w-10 text-[#00B894]" />
           </div>
           
-          <h2 className="text-3xl font-bold tracking-tight text-foreground mb-4">
+          <h2 className="text-3xl font-bold tracking-tight text-white mb-4">
             Stay Updated with PCG & MindRift
           </h2>
           
-          <p className="text-lg text-muted-foreground mb-8">
+          <p className="text-lg text-white/80 mb-8">
             Get the latest insights on business technology, industry trends, and product updates. 
             Join thousands of professionals who trust us for their digital transformation journey.
           </p>
@@ -115,13 +115,13 @@ export function NewsletterForm() {
                 placeholder="Enter your email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="flex-1 h-12 text-base"
+                className="flex-1 h-12 text-base bg-white/10 border-white/20 text-white placeholder:text-white/50"
                 required
               />
               <Button 
                 type="submit" 
                 disabled={isSubmitting}
-                className="h-12 px-8"
+                className="h-12 px-8 bg-[#00B894] hover:bg-[#00B894]/90 text-white transition-all duration-200"
               >
                 {isSubmitting ? (
                   <div className="flex items-center gap-2">
@@ -146,7 +146,7 @@ export function NewsletterForm() {
               />
               <label 
                 htmlFor="consent" 
-                className="text-sm text-muted-foreground leading-relaxed"
+                className="text-sm text-white/70 leading-relaxed"
               >
                 I agree to receive email communications from PCG & MindRift. 
                 I can unsubscribe at any time. We respect your privacy and will never share your information.
@@ -154,17 +154,17 @@ export function NewsletterForm() {
             </div>
           </form>
 
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-6 text-sm text-muted-foreground">
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-6 text-sm text-white/60">
             <div className="flex items-center gap-2">
-              <div className="h-2 w-2 rounded-full bg-blue-600" />
+              <div className="h-2 w-2 rounded-full bg-[#00B894]" />
               <span>No spam, ever</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="h-2 w-2 rounded-full bg-slate-800" />
+              <div className="h-2 w-2 rounded-full bg-white" />
               <span>Unsubscribe anytime</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="h-2 w-2 rounded-full bg-blue-500" />
+              <div className="h-2 w-2 rounded-full bg-[#00B894]" />
               <span>Industry insights</span>
             </div>
           </div>
